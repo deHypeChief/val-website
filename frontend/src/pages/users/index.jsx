@@ -407,9 +407,12 @@ export default function Home() {
                                             </div>
                                         </div>
                                     </div>
-                                    <Button onClick={handleViewTicket} className="f-sub w-full flex gap-2 text-white bg-black items-center justify-center rounded-lg px-5 py-6 mt-5 hover:scale-105 transition-transform">
-                                        {viewingFriendTicket ? "View Friend's Ticket" : 'View My Ticket'}
-                                    </Button>
+                                    
+                                    {ticketData?.status === 'received' && (
+                                        <Button onClick={handleViewTicket} className="f-sub w-full flex gap-2 text-white bg-black items-center justify-center rounded-lg px-5 py-6 mt-5 hover:scale-105 transition-transform">
+                                            {viewingFriendTicket ? "View Friend's Ticket" : 'View My Ticket'}
+                                        </Button>
+                                    )}
                                     
                                     {viewingFriendTicket ? (
                                         <button onClick={backToMyTicket} className="f-sub text-sm text-center w-full mt-3 text-gray-600 hover:text-black underline">
